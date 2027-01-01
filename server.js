@@ -41,6 +41,8 @@ http.createServer(async(req,res)=>{
   }
   if(u.pathname.startsWith('/api/'))return json(res,404,{success:false,error:'not found'});
   if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);return res.end('method not allowed');}
+  if(u.pathname==='/robots.txt'){res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});return res.end('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://tayyar-site-production.up.railway.app/sitemap.xml\n');}
+  if(u.pathname==='/sitemap.xml'){res.writeHead(200,{'Content-Type':'application/xml; charset=utf-8'});return res.end('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://tayyar-site-production.up.railway.app/</loc><changefreq>daily</changefreq><priority>1.0</priority></url></urlset>\n');}
   if(u.pathname==='/favicon.ico'){res.writeHead(204);return res.end();}
   fs.readFile(file,(e,d)=>{if(e){res.writeHead(500);return res.end('error');}
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'});res.end(req.method==='HEAD'?undefined:d);});
