@@ -176,6 +176,13 @@ section.block{padding:38px 0 6px}
 .book-btn{margin-top:10px;width:100%;min-height:48px;border:0;border-radius:13px;color:#fff;font-family:"Cairo";font-weight:900;font-size:16px;
   background:linear-gradient(135deg,var(--blue),var(--navy2));box-shadow:0 10px 20px rgba(11,107,255,.3)}
 .via{margin-top:8px;font-size:12.5px;color:var(--muted)} .via b{color:var(--ink)}
+.book-sites{margin-top:10px}
+.book-sites .book-label{font-size:12px;font-weight:800;color:var(--muted);margin-bottom:7px;text-align:center}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.book-grid a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:7px 6px;border:1.5px solid var(--line);
+  border-radius:11px;background:var(--card);color:var(--navy2);font-weight:800;font-size:13px;text-decoration:none;text-align:center}
+.book-grid a:hover{border-color:var(--blue);background:var(--skysoft)}
+@media (prefers-color-scheme:dark){.book-grid a{color:#bcd8ff}}
 .empty{background:var(--card);border:1.5px dashed var(--line);border-radius:20px;padding:36px 20px;text-align:center;color:var(--muted)}
 .empty .big{font-size:40px;margin-bottom:8px}
 
@@ -187,6 +194,21 @@ section.block{padding:38px 0 6px}
 .amenities{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .amenities span{background:var(--skysoft);color:var(--navy2);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
 @media (prefers-color-scheme:dark){.amenities span{color:#bcd8ff}}
+
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svc-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow-sm);
+  text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:.2s}
+.svc-card:hover{transform:translateY(-3px);border-color:var(--blue)}
+.svc-card .svc-ic{width:48px;height:48px;border-radius:14px;background:var(--skysoft);display:grid;place-items:center;font-size:24px}
+.svc-card h3{margin:4px 0 0;font-size:17px}
+.svc-card .svc-brand{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.02em}
+.svc-card p{margin:0;color:var(--muted);line-height:1.75;font-size:13.5px;flex:1}
+.svc-card .svc-cta{font-weight:900;color:var(--navy2);font-size:14px}
+@media (prefers-color-scheme:dark){.svc-card .svc-cta{color:#7db9ff}}
+@media (max-width:900px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.svc-grid{grid-template-columns:1fr}}
 
 /* how + footer */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -247,6 +269,7 @@ footer .fine{opacity:.75;font-size:12px;border-top:1px solid rgba(255,255,255,.1
     grid-template-columns:1fr 1fr;align-items:center;gap:8px;text-align:right}
   .offer-side .book-btn{margin-top:0}
   .offer-side .via{grid-column:1/-1;text-align:center}
+  .offer-side .book-sites{grid-column:1/-1}
   .time{font-size:21px}
   .cal-strip{gap:5px}
   .cal-day .p{font-size:12.5px}
@@ -399,7 +422,7 @@ footer .fine{opacity:.75;font-size:12px;border-top:1px solid rgba(255,255,255,.1
         <div class="route-title" id="resultsTitle"></div>
         <div class="route-sub" id="resultsSub"></div>
       </div>
-      <span class="chip" style="cursor:default">أسعار تقديرية — تحقق من السعر الحي على Aviasales</span>
+      <span class="chip" style="cursor:default">أسعار تقديرية — تحقق من السعر الحي على موقع الحجز</span>
     </div>
 
     <div id="calWrap">
@@ -423,6 +446,66 @@ footer .fine{opacity:.75;font-size:12px;border-top:1px solid rgba(255,255,255,.1
       </div>
     </div>
     <div class="dest-grid" id="destGrid"></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="block" id="services">
+    <div class="sec-head">
+      <div>
+        <h2>خدمات السفر 🧳</h2>
+        <p>كل ما تحتاجه لرحلتك بمكان واحد — الحجز والدفع عند الموقع الشريك.</p>
+      </div>
+    </div>
+    <div class="svc-grid">
+      <a class="svc-card" href="https://aviasales.tpx.lv/Gx6LzXf8" target="_blank" rel="noopener sponsored">
+        <span class="svc-ic">✈️</span><span class="svc-brand">Aviasales</span>
+        <h3>حجز طيران</h3><p>قارن أسعار التذاكر من مئات شركات الطيران ومواقع الحجز واختر الأرخص.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+      <a class="svc-card" href="https://aviasales.tpx.lv/FKuTlIdd" target="_blank" rel="noopener sponsored">
+        <span class="svc-ic">🏨</span><span class="svc-brand">Hotels</span>
+        <h3>حجز فنادق</h3><p>فنادق ومنتجعات وشقق بكل دول العالم بأسعار منافسة وتقييمات حقيقية.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+      <a class="svc-card" href="https://klook.tpx.lv/V5pZvKoi" target="_blank" rel="noopener sponsored">
+        <span class="svc-ic">🎟️</span><span class="svc-brand">Klook</span>
+        <h3>أنشطة وتذاكر</h3><p>تذاكر معالم وجولات وأنشطة سياحية بخصومات، تحجزها قبل ما توصل.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+      <a class="svc-card" href="https://kkday.tpx.lv/JbdgOLkW" target="_blank" rel="noopener sponsored">
+        <span class="svc-ic">🗺️</span><span class="svc-brand">KKday</span>
+        <h3>جولات وتجارب</h3><p>جولات محلية وتجارب سفر مميزة بوجهات كثيرة حول العالم.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+      <a class="svc-card" href="https://www.kiwi.com/" target="_blank" rel="noopener">
+        <span class="svc-ic">🥝</span><span class="svc-brand">Kiwi.com</span>
+        <h3>طيران بديل</h3><p>رحلات مركّبة بين شركات طيران مختلفة لتلقى أرخص مسار ممكن.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+      <a class="svc-card" href="https://airalo.tpx.lv/UxKogqqv" target="_blank" rel="noopener sponsored">
+        <span class="svc-ic">📶</span><span class="svc-brand">Airalo</span>
+        <h3>شريحة eSIM</h3><p>إنترنت ببلد الوصول بدون شريحة فعلية — فعّلها قبل السفر.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+      <a class="svc-card" href="https://kiwitaxi.tpx.lv/F4bdGU1o" target="_blank" rel="noopener sponsored">
+        <span class="svc-ic">🚖</span><span class="svc-brand">Kiwitaxi</span>
+        <h3>تاكسي المطار</h3><p>نقل خاص من المطار وإليه بسعر ثابت معروف قبل الحجز.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+      <a class="svc-card" href="https://economybookings.tpx.lv/aFey3CGV" target="_blank" rel="noopener sponsored">
+        <span class="svc-ic">🚗</span><span class="svc-brand">EconomyBookings</span>
+        <h3>تأجير سيارات</h3><p>سيارات للإيجار بالمطارات والمدن حول العالم بأسعار مقارنة.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+      <a class="svc-card" href="https://yesim.tpx.lv/4LcTwpB1" target="_blank" rel="noopener">
+        <span class="svc-ic">📱</span><span class="svc-brand">Yesim</span>
+        <h3>eSIM بديلة</h3><p>باقات إنترنت عالمية للسفر بدون شريحة فعلية.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+      <a class="svc-card" href="https://tiqets.tpx.lv/pgHyzpem" target="_blank" rel="noopener">
+        <span class="svc-ic">🎫</span><span class="svc-brand">Tiqets</span>
+        <h3>تذاكر معالم</h3><p>تذاكر متاحف ومعالم وجولات بدون انتظار بالطابور.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+      <a class="svc-card" href="https://getrentacar.tpx.lv/Jpg6G7mN" target="_blank" rel="noopener">
+        <span class="svc-ic">🚙</span><span class="svc-brand">GetRentacar</span>
+        <h3>سيارات محلية</h3><p>تأجير سيارات من شركات محلية بأسعار منافسة.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+      <a class="svc-card" href="https://airhelp.tpx.lv/4ynJo1Dx" target="_blank" rel="noopener">
+        <span class="svc-ic">⚖️</span><span class="svc-brand">AirHelp</span>
+        <h3>تعويض تأخير</h3><p>طالب بتعويض تأخير أو إلغاء رحلتك بسهولة.</p>
+        <span class="svc-cta">احجز الآن ←</span></a>
+    </div>
   </section>
 
   <!-- HOW -->
@@ -480,8 +563,8 @@ footer .fine{opacity:.75;font-size:12px;border-top:1px solid rgba(255,255,255,.1
 
 var LANG=localStorage.getItem("tayyar_lang")||"ar";
 var T={
-ar:{title:"طيّار — أرخص الطيران والفنادق",tagline:"TAYYAR · قارن واحجز أرخص",login:"دخول",hero1:"وين ما تريد تسافر…",hero2:"نلگيلك ",heroHl:"أرخص سعر",heroP:"طيّار يبحث بكل دول العالم ويقارن أسعار الطيران والفنادق من عشرات المواقع، ويعرض لك الأرخص والموقع الناشر للسعر — والحجز يتم مباشرة عندهم.",protoB:"أسعار حية:",proto:" من Aviasales عبر Travelpayouts، والحجز والدفع عند موقع الحجز.",flights:"✈️ طيران",hotels:"🏨 فنادق",round:"ذهاب وعودة",one:"ذهاب فقط",cheapMonth:"أرخص شهر 📅",from:"من",to:"إلى — أي دولة بالعالم",dep:"تاريخ الذهاب",ret:"تاريخ العودة",adults:"بالغون (12+)",children:"أطفال (2–11)",infants:"رضّع (أقل من 2)",cabin:"الدرجة",searchF:"ابحث عن أرخص رحلة",searchH:"ابحث عن أرخص فندق",noteF:"نكتب اسم أي مدينة أو دولة بالعالم — جرّب: دبي، لندن، بانكوك، نيويورك…",noteH:"فنادق ومنتجعات وشقق بكل دول العالم، مرتبة من الأرخص.",dest:"الوجهة — مدينة أو دولة",checkin:"تسجيل الدخول",checkout:"تسجيل الخروج",guests:"الضيوف والغرف",est:"أسعار تقديرية — تحقق من السعر الحي على Aviasales",near:"أسعار الأيام القريبة — اختر الأرخص:",dealsH:"وجهات يحبها المسافرون 🌍",dealsP:"اضغط أي وجهة وعبّي البحث تلقائياً — الأسعار «ابتداءً من» تقديرية.",howH:"شلون يشتغل طيّار؟",howP:"نفس فكرة Skyscanner، بس بالعربي وبذوقنا.",s1:"ابحث",s1p:"اكتب مدينة المغادرة والوصول بأي دولة بالعالم، واختار التواريخ وعدد المسافرين.",s2:"قارن",s2p:"نجمع الأسعار من شركات الطيران ومواقع الحجز ونرتبها من الأرخص، مع اسم الموقع الناشر لكل سعر.",s3:"احجز",s3p:"اضغط «احجز» وتنتقل لموقع الحجز نفسه تكمل الدفع هناك — بدون أي رسوم إضافية من طيّار.",foot:"طيّار محرك بحث ومقارنة لأسعار الطيران والفنادق بكل دول العالم. الأسعار الحقيقية تأتي من Travelpayouts والحجز عند الموقع الناشر.",fine:"قريباً كتطبيق على آيفون وأندرويد · الأسعار بالدولار الأمريكي (USD)",navSearch:"بحث",navDeals:"وجهات",navFav:"المفضلة",navHow:"شلون يشتغل",loginSoon:"تسجيل الدخول قريباً",monthSoon:"جرّب تغيير تاريخ الذهاب لمقارنة الأيام القريبة",swapped:"بدّلنا المغادرة والوصول ⇄",real:"أسعار حقيقية من Aviasales ✅",fallback:"أسعار تقديرية — تحقق من السعر الحي على Aviasales",book:"احجز ←",via:"السعر من موقع",perPerson:"للشخص",direct:"مباشرة",stop1:"توقف واحد",stop2:"توقفان",cheapest:"الأرخص",fastest:"الأسرع",best:"الأفضل",all:"الكل",stops:"التوقفات:",maxPrice:"أقصى سعر:",noFlights:"ما لگينا رحلات بهاي الفلاتر — جرّب ترفع أقصى سعر أو تغيّر التوقفات.",noHotels:"ما لگينا فنادق بهاي الفلاتر — جرّب ترفع أقصى سعر أو تقلل النجوم.",returnL:"عودة",oneWay:"ذهاب فقط",adult:"بالغ",child:"طفل",infant:"رضيع",classL:"درجة",economy:"سياحية",premium:"سياحية مميزة",business:"رجال أعمال",first:"أولى",bags23:"حقيبة 23 كغم مشمولة",bagsCab:"حقيبة مقصورة فقط",checkBags:"تحقق من الأمتعة عند الحجز",day:"يوم",h:"س",m:"د",hotelsIn:"فنادق",nights:"ليالٍ",guestsL:"ضيوف",room:"غرفة",rooms:"غرفتان",perNight:"لليلة",starsL:"النجوم:",maxStay:"أقصى سعر للإقامة:",rating:"الأعلى تقييماً",mostStars:"الأكثر نجوماً",reviews:"تقييم",kmCenter:"كم عن المركز",breakfast:"إفطار مشمول",hotel:"فندق",fromPrice:"طيران ابتداءً من",estWord:"تقديري",favAdd:"انحفظ بالمفضلة ❤️",favRemove:"انشال من المفضلة",favEmpty:"المفضلة فارغة — اضغط القلب على أي عرض",favHave:"عندك {n} عنصر بالمفضلة ❤️",trip:"رحلة",stay:"إقامتك في",errCities:"اكتب مدينة المغادرة والوصول أولاً.",errSame:"مدينة المغادرة والوصول نفسها — اختر وجهة مختلفة.",errDep:"اختر تاريخ الذهاب.",errRet:"تاريخ العودة لازم يكون بعد تاريخ الذهاب.",errDest:"اكتب مدينة أو دولة الوجهة.",errDates:"تاريخ الخروج لازم يكون بعد تاريخ الدخول.",fromPh:"مدينة المغادرة",toPh:"وين رايح؟",hotelPh:"وين تريد تنام؟"},
-en:{title:"Tayyar — Cheapest Flights & Hotels",tagline:"TAYYAR · Compare & book for less",login:"Log in",hero1:"Wherever you want to go…",hero2:"we'll find the ",heroHl:"cheapest price",heroP:"Tayyar searches every country in the world and compares flight and hotel prices from dozens of sites, showing you the cheapest and which site published it — booking happens directly with them.",protoB:"Live prices:",proto:" from Aviasales via Travelpayouts; booking and payment happen on the booking site.",flights:"✈️ Flights",hotels:"🏨 Hotels",round:"Round trip",one:"One way",cheapMonth:"Cheapest month 📅",from:"From",to:"To — any country in the world",dep:"Departure date",ret:"Return date",adults:"Adults (12+)",children:"Children (2–11)",infants:"Infants (under 2)",cabin:"Class",searchF:"Search cheapest flight",searchH:"Search cheapest hotel",noteF:"Type any city or country in the world — try Dubai, London, Bangkok, New York…",noteH:"Hotels, resorts and apartments worldwide, sorted cheapest first.",dest:"Destination — city or country",checkin:"Check-in",checkout:"Check-out",guests:"Guests & rooms",est:"Estimated prices — check live price on Aviasales",near:"Prices on nearby days — pick the cheapest:",dealsH:"Destinations travellers love 🌍",dealsP:"Tap a destination to fill the search — “from” prices are estimated.",howH:"How does Tayyar work?",howP:"Like Skyscanner, but in Arabic and English, our way.",s1:"Search",s1p:"Enter departure and arrival in any country, pick dates and travellers.",s2:"Compare",s2p:"We gather prices from airlines and booking sites and sort cheapest first, with the publishing site for each price.",s3:"Book",s3p:"Tap “Book” and finish payment on the booking site itself — no extra fees from Tayyar.",foot:"Tayyar is a search and comparison engine for flights and hotels worldwide. Live prices come from Travelpayouts and booking is with the publishing site.",fine:"Coming soon as an iPhone & Android app · Prices in USD",navSearch:"Search",navDeals:"Destinations",navFav:"Favourites",navHow:"How it works",loginSoon:"Log in coming soon",monthSoon:"Try changing the departure date to compare nearby days",swapped:"Swapped departure and arrival ⇄",real:"Live prices from Aviasales ✅",fallback:"Estimated prices — check live price on Aviasales",book:"Book →",via:"Price from",perPerson:"per person",direct:"Direct",stop1:"1 stop",stop2:"2 stops",cheapest:"Cheapest",fastest:"Fastest",best:"Best",all:"All",stops:"Stops:",maxPrice:"Max price:",noFlights:"No flights match these filters — raise max price or change stops.",noHotels:"No hotels match these filters — raise max price or lower stars.",returnL:"return",oneWay:"one way",adult:"adult",child:"child",infant:"infant",classL:"class",economy:"Economy",premium:"Premium economy",business:"Business",first:"First",bags23:"23 kg bag included",bagsCab:"Cabin bag only",checkBags:"Check baggage at booking",day:"day",h:"h",m:"m",hotelsIn:"Hotels in",nights:"nights",guestsL:"guests",room:"room",rooms:"2 rooms",perNight:"per night",starsL:"Stars:",maxStay:"Max stay price:",rating:"Top rated",mostStars:"Most stars",reviews:"reviews",kmCenter:"km from centre",breakfast:"breakfast included",hotel:"Hotel",fromPrice:"Flights from",estWord:"estimated",favAdd:"Saved to favourites ❤️",favRemove:"Removed from favourites",favEmpty:"Favourites empty — tap the heart on any offer",favHave:"You have {n} favourites ❤️",trip:"trip",stay:"stay in",errCities:"Enter departure and arrival cities first.",errSame:"Departure and arrival are the same — pick a different destination.",errDep:"Pick a departure date.",errRet:"Return date must be after departure.",errDest:"Enter a destination city or country.",errDates:"Check-out must be after check-in.",fromPh:"Departure city",toPh:"Where to?",hotelPh:"Where do you want to stay?"}
+ar:{title:"طيّار — أرخص الطيران والفنادق",tagline:"TAYYAR · قارن واحجز أرخص",login:"دخول",hero1:"وين ما تريد تسافر…",hero2:"نلگيلك ",heroHl:"أرخص سعر",heroP:"طيّار يبحث بكل دول العالم ويقارن أسعار الطيران والفنادق من عشرات المواقع، ويعرض لك الأرخص والموقع الناشر للسعر — والحجز يتم مباشرة عندهم.",protoB:"أسعار حية:",proto:" من Aviasales عبر Travelpayouts، والحجز والدفع عند موقع الحجز.",flights:"✈️ طيران",hotels:"🏨 فنادق",round:"ذهاب وعودة",one:"ذهاب فقط",cheapMonth:"أرخص شهر 📅",from:"من",to:"إلى — أي دولة بالعالم",dep:"تاريخ الذهاب",ret:"تاريخ العودة",adults:"بالغون (12+)",children:"أطفال (2–11)",infants:"رضّع (أقل من 2)",cabin:"الدرجة",searchF:"ابحث عن أرخص رحلة",searchH:"ابحث عن أرخص فندق",noteF:"نكتب اسم أي مدينة أو دولة بالعالم — جرّب: دبي، لندن، بانكوك، نيويورك…",noteH:"فنادق ومنتجعات وشقق بكل دول العالم، مرتبة من الأرخص.",dest:"الوجهة — مدينة أو دولة",checkin:"تسجيل الدخول",checkout:"تسجيل الخروج",guests:"الضيوف والغرف",est:"أسعار تقديرية — تحقق من السعر الحي على موقع الحجز",near:"أسعار الأيام القريبة — اختر الأرخص:",dealsH:"وجهات يحبها المسافرون 🌍",dealsP:"اضغط أي وجهة وعبّي البحث تلقائياً — الأسعار «ابتداءً من» تقديرية.",howH:"شلون يشتغل طيّار؟",howP:"نفس فكرة Skyscanner، بس بالعربي وبذوقنا.",s1:"ابحث",s1p:"اكتب مدينة المغادرة والوصول بأي دولة بالعالم، واختار التواريخ وعدد المسافرين.",s2:"قارن",s2p:"نجمع الأسعار من شركات الطيران ومواقع الحجز ونرتبها من الأرخص، مع اسم الموقع الناشر لكل سعر.",s3:"احجز",s3p:"اضغط «احجز» وتنتقل لموقع الحجز نفسه تكمل الدفع هناك — بدون أي رسوم إضافية من طيّار.",foot:"طيّار محرك بحث ومقارنة لأسعار الطيران والفنادق بكل دول العالم. الأسعار الحقيقية تأتي من Travelpayouts والحجز عند الموقع الناشر.",fine:"قريباً كتطبيق على آيفون وأندرويد · الأسعار بالدولار الأمريكي (USD)",navSearch:"بحث",navDeals:"وجهات",navFav:"المفضلة",navHow:"شلون يشتغل",loginSoon:"تسجيل الدخول قريباً",monthSoon:"جرّب تغيير تاريخ الذهاب لمقارنة الأيام القريبة",swapped:"بدّلنا المغادرة والوصول ⇄",real:"أسعار حقيقية من Aviasales ✅",fallback:"أسعار تقديرية — تحقق من السعر الحي على موقع الحجز",book:"احجز ←",bookOn:"احجز على",compareBook:"أو قارن واحجز من:",priceMayDiffer:"الأسعار قد تختلف بين المواقع — تحقق قبل الدفع",via:"السعر من موقع",perPerson:"للشخص",direct:"مباشرة",stop1:"توقف واحد",stop2:"توقفان",cheapest:"الأرخص",fastest:"الأسرع",best:"الأفضل",all:"الكل",stops:"التوقفات:",maxPrice:"أقصى سعر:",noFlights:"ما لگينا رحلات بهاي الفلاتر — جرّب ترفع أقصى سعر أو تغيّر التوقفات.",noHotels:"ما لگينا فنادق بهاي الفلاتر — جرّب ترفع أقصى سعر أو تقلل النجوم.",returnL:"عودة",oneWay:"ذهاب فقط",adult:"بالغ",child:"طفل",infant:"رضيع",classL:"درجة",economy:"سياحية",premium:"سياحية مميزة",business:"رجال أعمال",first:"أولى",bags23:"حقيبة 23 كغم مشمولة",bagsCab:"حقيبة مقصورة فقط",checkBags:"تحقق من الأمتعة عند الحجز",day:"يوم",h:"س",m:"د",hotelsIn:"فنادق",nights:"ليالٍ",guestsL:"ضيوف",room:"غرفة",rooms:"غرفتان",perNight:"لليلة",starsL:"النجوم:",maxStay:"أقصى سعر للإقامة:",rating:"الأعلى تقييماً",mostStars:"الأكثر نجوماً",reviews:"تقييم",kmCenter:"كم عن المركز",breakfast:"إفطار مشمول",hotel:"فندق",fromPrice:"طيران ابتداءً من",estWord:"تقديري",favAdd:"انحفظ بالمفضلة ❤️",favRemove:"انشال من المفضلة",favEmpty:"المفضلة فارغة — اضغط القلب على أي عرض",favHave:"عندك {n} عنصر بالمفضلة ❤️",trip:"رحلة",stay:"إقامتك في",errCities:"اكتب مدينة المغادرة والوصول أولاً.",errSame:"مدينة المغادرة والوصول نفسها — اختر وجهة مختلفة.",errDep:"اختر تاريخ الذهاب.",errRet:"تاريخ العودة لازم يكون بعد تاريخ الذهاب.",errDest:"اكتب مدينة أو دولة الوجهة.",errDates:"تاريخ الخروج لازم يكون بعد تاريخ الدخول.",fromPh:"مدينة المغادرة",toPh:"وين رايح؟",hotelPh:"وين تريد تنام؟",svcH:"خدمات السفر 🧳",svcP:"كل ما تحتاجه لرحلتك بمكان واحد — الحجز والدفع عند الموقع الشريك.",svcCta:"احجز الآن ←",svc1:"حجز طيران",svc1p:"قارن أسعار التذاكر من مئات شركات الطيران ومواقع الحجز واختر الأرخص.",svc2:"حجز فنادق",svc2p:"فنادق ومنتجعات وشقق بكل دول العالم بأسعار منافسة وتقييمات حقيقية.",svc3:"أنشطة وتذاكر",svc3p:"تذاكر معالم وجولات وأنشطة سياحية بخصومات، تحجزها قبل ما توصل.",svc4:"جولات وتجارب",svc4p:"جولات محلية وتجارب سفر مميزة بوجهات كثيرة حول العالم.",svc5:"طيران بديل",svc5p:"رحلات مركّبة بين شركات طيران مختلفة لتلقى أرخص مسار ممكن.",svc6:"شريحة eSIM",svc6p:"إنترنت ببلد الوصول بدون شريحة فعلية — فعّلها قبل السفر.",svc7:"تاكسي المطار",svc7p:"نقل خاص من المطار وإليه بسعر ثابت معروف قبل الحجز.",svc8:"تأجير سيارات",svc8p:"سيارات للإيجار بالمطارات والمدن حول العالم بأسعار مقارنة.",svc9:"eSIM بديلة",svc9p:"باقات إنترنت عالمية للسفر بدون شريحة فعلية.",svc10:"تذاكر معالم",svc10p:"تذاكر متاحف ومعالم وجولات بدون انتظار بالطابور.",svc11:"سيارات محلية",svc11p:"تأجير سيارات من شركات محلية بأسعار منافسة.",svc12:"تعويض تأخير",svc12p:"طالب بتعويض تأخير أو إلغاء رحلتك بسهولة."},
+en:{title:"Tayyar — Cheapest Flights & Hotels",tagline:"TAYYAR · Compare & book for less",login:"Log in",hero1:"Wherever you want to go…",hero2:"we'll find the ",heroHl:"cheapest price",heroP:"Tayyar searches every country in the world and compares flight and hotel prices from dozens of sites, showing you the cheapest and which site published it — booking happens directly with them.",protoB:"Live prices:",proto:" from Aviasales via Travelpayouts; booking and payment happen on the booking site.",flights:"✈️ Flights",hotels:"🏨 Hotels",round:"Round trip",one:"One way",cheapMonth:"Cheapest month 📅",from:"From",to:"To — any country in the world",dep:"Departure date",ret:"Return date",adults:"Adults (12+)",children:"Children (2–11)",infants:"Infants (under 2)",cabin:"Class",searchF:"Search cheapest flight",searchH:"Search cheapest hotel",noteF:"Type any city or country in the world — try Dubai, London, Bangkok, New York…",noteH:"Hotels, resorts and apartments worldwide, sorted cheapest first.",dest:"Destination — city or country",checkin:"Check-in",checkout:"Check-out",guests:"Guests & rooms",est:"Estimated prices — check live price on the booking site",near:"Prices on nearby days — pick the cheapest:",dealsH:"Destinations travellers love 🌍",dealsP:"Tap a destination to fill the search — “from” prices are estimated.",howH:"How does Tayyar work?",howP:"Like Skyscanner, but in Arabic and English, our way.",s1:"Search",s1p:"Enter departure and arrival in any country, pick dates and travellers.",s2:"Compare",s2p:"We gather prices from airlines and booking sites and sort cheapest first, with the publishing site for each price.",s3:"Book",s3p:"Tap “Book” and finish payment on the booking site itself — no extra fees from Tayyar.",foot:"Tayyar is a search and comparison engine for flights and hotels worldwide. Live prices come from Travelpayouts and booking is with the publishing site.",fine:"Coming soon as an iPhone & Android app · Prices in USD",navSearch:"Search",navDeals:"Destinations",navFav:"Favourites",navHow:"How it works",loginSoon:"Log in coming soon",monthSoon:"Try changing the departure date to compare nearby days",swapped:"Swapped departure and arrival ⇄",real:"Live prices from Aviasales ✅",fallback:"Estimated prices — check live price on the booking site",book:"Book →",bookOn:"Book on",compareBook:"Or compare & book on:",priceMayDiffer:"Prices may differ between sites — check before paying",via:"Price from",perPerson:"per person",direct:"Direct",stop1:"1 stop",stop2:"2 stops",cheapest:"Cheapest",fastest:"Fastest",best:"Best",all:"All",stops:"Stops:",maxPrice:"Max price:",noFlights:"No flights match these filters — raise max price or change stops.",noHotels:"No hotels match these filters — raise max price or lower stars.",returnL:"return",oneWay:"one way",adult:"adult",child:"child",infant:"infant",classL:"class",economy:"Economy",premium:"Premium economy",business:"Business",first:"First",bags23:"23 kg bag included",bagsCab:"Cabin bag only",checkBags:"Check baggage at booking",day:"day",h:"h",m:"m",hotelsIn:"Hotels in",nights:"nights",guestsL:"guests",room:"room",rooms:"2 rooms",perNight:"per night",starsL:"Stars:",maxStay:"Max stay price:",rating:"Top rated",mostStars:"Most stars",reviews:"reviews",kmCenter:"km from centre",breakfast:"breakfast included",hotel:"Hotel",fromPrice:"Flights from",estWord:"estimated",favAdd:"Saved to favourites ❤️",favRemove:"Removed from favourites",favEmpty:"Favourites empty — tap the heart on any offer",favHave:"You have {n} favourites ❤️",trip:"trip",stay:"stay in",errCities:"Enter departure and arrival cities first.",errSame:"Departure and arrival are the same — pick a different destination.",errDep:"Pick a departure date.",errRet:"Return date must be after departure.",errDest:"Enter a destination city or country.",errDates:"Check-out must be after check-in.",fromPh:"Departure city",toPh:"Where to?",hotelPh:"Where do you want to stay?",svcH:"Travel services 🧳",svcP:"Everything your trip needs in one place — booking and payment happen on the partner site.",svcCta:"Book now →",svc1:"Book flights",svc1p:"Compare ticket prices from hundreds of airlines and booking sites and pick the cheapest.",svc2:"Book hotels",svc2p:"Hotels, resorts and apartments worldwide at competitive prices with real reviews.",svc3:"Activities & tickets",svc3p:"Attraction tickets, tours and activities at a discount — book before you arrive.",svc4:"Tours & experiences",svc4p:"Local tours and standout travel experiences in destinations around the world.",svc5:"Alternative flights",svc5p:"Combined routes across different airlines to find the cheapest possible itinerary.",svc6:"eSIM data",svc6p:"Internet in your destination with no physical SIM — activate before you travel.",svc7:"Airport taxi",svc7p:"Private airport transfers at a fixed price known before you book.",svc8:"Car rental",svc8p:"Rental cars at airports and cities worldwide at compared prices.",svc9:"Alternative eSIM",svc9p:"Global travel data plans with no physical SIM.",svc10:"Attraction tickets",svc10p:"Museum, landmark and tour tickets with skip-the-line entry.",svc11:"Local car rental",svc11p:"Rent cars from local companies at competitive prices.",svc12:"Flight delay compensation",svc12p:"Claim compensation for a delayed or cancelled flight easily."}
 };
 function t(k){return (T[LANG]&&T[LANG][k])||T.ar[k]||k;}
 function toggleLang(){LANG=LANG==="ar"?"en":"ar";localStorage.setItem("tayyar_lang",LANG);applyLang();}
@@ -506,6 +589,8 @@ function applyLang(){
  setText("#flightForm .form-note",t("noteF"));setText("#hotelForm .form-note",t("noteH"));
  setText("#resultsSection .chip",t("est"));setText("#calWrap .route-sub",t("near"));
  setText("#deals h2",t("dealsH"));setText("#deals .sec-head p",t("dealsP"));
+ setText("#services h2",t("svcH"));setText("#services .sec-head p",t("svcP"));
+ document.querySelectorAll("#services .svc-card").forEach(function(c,i){c.querySelector("h3").textContent=t("svc"+(i+1));c.querySelector("p").textContent=t("svc"+(i+1)+"p");c.querySelector(".svc-cta").textContent=t("svcCta");});
  setText("#how h2",t("howH"));setText("#how .sec-head p",t("howP"));
  var steps=document.querySelectorAll(".step");[[t("s1"),t("s1p")],[t("s2"),t("s2p")],[t("s3"),t("s3p")]].forEach(function(v,i){steps[i].querySelector("h3").textContent=v[0];steps[i].querySelector("p").textContent=v[1];});
  setText("footer p",t("foot"));setText("footer .fine",t("fine"));
@@ -541,6 +626,7 @@ var CITIES = [
  ["ساو باولو","البرازيل","GRU"],["بوينس آيرس","الأرجنتين","EZE"],["مكسيكو سيتي","المكسيك","MEX"],["كانكون","المكسيك","CUN"]
 ];
 var CITY_EN={BGW:"Baghdad",BSR:"Basra",EBL:"Erbil",ISU:"Sulaymaniyah",NJF:"Najaf",KIK:"Kirkuk",CAI:"Cairo",SSH:"Sharm El Sheikh",HRG:"Hurghada",HBE:"Alexandria",LXR:"Luxor",ASW:"Aswan",DXB:"Dubai",AUH:"Abu Dhabi",SHJ:"Sharjah",DOH:"Doha",RUH:"Riyadh",JED:"Jeddah",DMM:"Dammam",MED:"Medina",KWI:"Kuwait",BAH:"Manama",MCT:"Muscat",AMM:"Amman",BEY:"Beirut",DAM:"Damascus",IST:"Istanbul",AYT:"Antalya",ESB:"Ankara",TZX:"Trabzon",BJV:"Bodrum",ADB:"Izmir",IKA:"Tehran",MHD:"Mashhad",GYD:"Baku",TBS:"Tbilisi",EVN:"Yerevan",LHR:"London",MAN:"Manchester",CDG:"Paris",NCE:"Nice",AMS:"Amsterdam",BER:"Berlin",MUC:"Munich",FRA:"Frankfurt",FCO:"Rome",MXP:"Milan",MAD:"Madrid",BCN:"Barcelona",VIE:"Vienna",ZRH:"Zurich",ATH:"Athens",LCA:"Larnaca",ARN:"Stockholm",CPH:"Copenhagen",OSL:"Oslo",DUB:"Dublin",WAW:"Warsaw",PRG:"Prague",BUD:"Budapest",SVO:"Moscow",BKK:"Bangkok",HKT:"Phuket",KUL:"Kuala Lumpur",SIN:"Singapore",DPS:"Bali",CGK:"Jakarta",MLE:"Maldives",CMB:"Colombo",DEL:"Delhi",BOM:"Mumbai",KHI:"Karachi",DAC:"Dhaka",PEK:"Beijing",PVG:"Shanghai",CAN:"Guangzhou",HKG:"Hong Kong",HND:"Tokyo",ICN:"Seoul",SYD:"Sydney",MEL:"Melbourne",JFK:"New York",LAX:"Los Angeles",ORD:"Chicago",IAH:"Houston",MIA:"Miami",SFO:"San Francisco",YYZ:"Toronto",YVR:"Vancouver",CMN:"Casablanca",RAK:"Marrakech",TUN:"Tunis",ALG:"Algiers",TIP:"Tripoli",KRT:"Khartoum",NBO:"Nairobi",JNB:"Johannesburg",GRU:"Sao Paulo",EZE:"Buenos Aires",MEX:"Mexico City",CUN:"Cancun"};
+var COUNTRY_EN={"العراق":"Iraq","مصر":"Egypt","الإمارات":"United Arab Emirates","قطر":"Qatar","السعودية":"Saudi Arabia","الكويت":"Kuwait","البحرين":"Bahrain","عُمان":"Oman","الأردن":"Jordan","لبنان":"Lebanon","سوريا":"Syria","تركيا":"Turkey","إيران":"Iran","أذربيجان":"Azerbaijan","جورجيا":"Georgia","أرمينيا":"Armenia","بريطانيا":"United Kingdom","فرنسا":"France","هولندا":"Netherlands","ألمانيا":"Germany","إيطاليا":"Italy","إسبانيا":"Spain","النمسا":"Austria","سويسرا":"Switzerland","اليونان":"Greece","قبرص":"Cyprus","السويد":"Sweden","الدنمارك":"Denmark","النرويج":"Norway","إيرلندا":"Ireland","بولندا":"Poland","التشيك":"Czech Republic","هنغاريا":"Hungary","روسيا":"Russia","تايلاند":"Thailand","ماليزيا":"Malaysia","سنغافورة":"Singapore","إندونيسيا":"Indonesia","المالديف":"Maldives","سريلانكا":"Sri Lanka","الهند":"India","باكستان":"Pakistan","بنغلادش":"Bangladesh","الصين":"China","هونغ كونغ":"Hong Kong","اليابان":"Japan","كوريا الجنوبية":"South Korea","أستراليا":"Australia","أمريكا":"United States","كندا":"Canada","المغرب":"Morocco","تونس":"Tunisia","الجزائر":"Algeria","ليبيا":"Libya","السودان":"Sudan","كينيا":"Kenya","جنوب أفريقيا":"South Africa","البرازيل":"Brazil","الأرجنتين":"Argentina","المكسيك":"Mexico"};
 var AIRLINES = [
  ["مصر للطيران","MS","#0b4ea2"],["الخطوط العراقية","IA","#0a7a4b"],["طيران الإمارات","EK","#c8102e"],
  ["الخطوط القطرية","QR","#5c0632"],["الخطوط التركية","TK","#e81932"],["فلاي دبي","FZ","#ff6a2b"],
@@ -717,6 +803,53 @@ function bookingLink(o){
   var s=state.lastSearch, f=d=>d.slice(8,10)+d.slice(5,7);
   var path=s.from.code+f(s.dep)+s.to.code+(s.ret?f(s.ret):"")+s.pax.adults+(s.pax.children||"")+(s.pax.infants||"");
   return "https://www.aviasales.com/search/"+path+(MARKER?"?marker="+encodeURIComponent(MARKER):"");
+}
+function slugify(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
+function citySlug(c){
+  var city=CITY_EN[c.code]||c.name, country=COUNTRY_EN[c.country]||c.country;
+  return slugify(city+(country?"-"+country:""))||c.code.toLowerCase();
+}
+function bookingSites(o){
+  var s=state.lastSearch; if(!s||s.type!=="flights") return [];
+  var from=s.from.code,to=s.to.code,dep=s.dep,ret=s.ret,pax=s.pax;
+  var yymmdd=function(d){return d.slice(2,4)+d.slice(5,7)+d.slice(8,10);};
+  var cabinEn={economy:"economy",premium:"premium economy",business:"business",first:"first"}[s.cabin]||"economy";
+  var googleQ="Flights from "+from+" to "+to+" on "+dep+(ret?" returning "+ret:" one way")
+    +", "+pax.adults+(pax.adults===1?" adult":" adults")
+    +(pax.children?", "+pax.children+(pax.children===1?" child":" children"):"")
+    +(pax.infants?", "+pax.infants+(pax.infants===1?" infant on lap":" infants on lap"):"")
+    +", "+cabinEn;
+  var childAges=[]; for(var i=0;i<pax.children;i++)childAges.push(8);
+  for(var j=0;j<pax.infants;j++)childAges.push(1);
+  var skyCabin={economy:"economy",premium:"premiumeconomy",business:"business",first:"first"}[s.cabin]||"economy";
+  var kayakCabin={economy:"e",premium:"p",business:"b",first:"f"}[s.cabin]||"e";
+  var kiwiCabin={economy:"ECONOMY",premium:"PREMIUM_ECONOMY",business:"BUSINESS",first:"FIRST"}[s.cabin]||"ECONOMY";
+  var tripCabin={economy:"y",premium:"s",business:"c",first:"f"}[s.cabin]||"y";
+  
+  return [
+    {name:"Aviasales",primary:true,url:bookingLink(o||{})},
+    {name:"Google Flights",url:"https://www.google.com/travel/flights?q="+encodeURIComponent(googleQ)+"&curr=USD&hl="+LANG+"&gl=iq"},
+    {name:"Skyscanner",url:"https://www.skyscanner.net/transport/flights/"+from.toLowerCase()+"/"+to.toLowerCase()+"/"+yymmdd(dep)+"/"+(ret?yymmdd(ret)+"/":"")
+      +"?adults="+pax.adults+"&adultsv2="+pax.adults+"&cabinclass="+skyCabin+"&childrenv2="+childAges.join(",")
+      +"&rtn="+(ret?1:0)+"&preferdirects=false&ref=home&currency=USD"},
+    {name:"Kayak",url:"https://www.kayak.com/flights/"+from+"-"+to+"/"+dep+(ret?"/"+ret:"")+"/"+pax.adults+"adults"
+      +"?sort=price_a&fs=cfc=1;cabin="+kayakCabin+(pax.children?"&children="+pax.children:"")+(pax.infants?"&lapinfant="+pax.infants:"")},
+    {name:"Kiwi.com",url:"https://www.kiwi.com/en/search/results/"+citySlug(s.from)+"/"+citySlug(s.to)+"/"+dep+(ret?"/"+ret:"")
+      +"?adults="+pax.adults+"&children="+pax.children+"&infants="+pax.infants+"&cabinClass="+kiwiCabin+"&currency=USD"},
+    {name:"Trip.com",url:"https://ar.trip.com/flights/showfarefirst?dcity="+from.toLowerCase()+"&acity="+to.toLowerCase()
+      +"&ddate="+dep+(ret?"&rdate="+ret:"")+"&triptype="+(ret?"rt":"ow")+"&class="+tripCabin+"&quantity="+pax.adults
+      +"&childqty="+pax.children+"&babyqty="+pax.infants+"&sort=price&locale="+(LANG==="ar"?"ar-SA":"en-US")+"&curr=USD"},
+    {name:"Wego",url:"https://iq.wego.com/flights/"+from.toLowerCase()+"/"+to.toLowerCase()
+      +"/cheapest-flights-from-"+slugify(CITY_EN[from]||from)+"-to-"+slugify(CITY_EN[to]||to)
+      +"?departure_date="+dep+(ret?"&return_date="+ret:"")+"&adults="+pax.adults+"&children="+pax.children+"&infants="+pax.infants+"&cabin_class="+s.cabin}
+  ];
+}
+function bookingSitesHtml(o){
+  var sites=bookingSites(o), primary=sites[0], others=sites.slice(1);
+  return '<a class="book-btn" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="sponsored noopener" href="'+esc(primary.url)+'">'+t("bookOn")+' '+esc(primary.name)+'</a>'
+    +'<div class="book-sites"><div class="book-label">'+t("compareBook")+'</div><div class="book-grid">'
+    +others.map(function(x){return '<a target="_blank" rel="noopener" href="'+esc(x.url)+'">'+esc(x.name)+'</a>';}).join("")
+    +'</div></div>';
 }
 function generateFlights(){
   var s=state.lastSearch;
@@ -916,8 +1049,8 @@ function renderFlights(){
       +'<div style="text-align:left"><div class="time">'+fmtTime(o.arrMin)+'</div><div class="code">'+esc(s.to.name)+' · '+s.to.code+'</div></div></div></div>'
       +'<div class="offer-side"><div><div class="offer-price">'+money(total)+' <small>USD</small></div>'
       +'<div class="per-person">'+money(o.price)+' '+t('perPerson')+' · '+(s.ret?t('round'):t('oneWay'))+'</div></div>'
-      +'<a class="book-btn" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="'+esc(bookingLink(o))+'">'+t('book')+'</a>'
-      +'<div class="via">'+(o.real?t('via')+' <b>Aviasales</b>':t('est'))+'</div></div></article>';
+      +bookingSitesHtml(o)
+      +'<div class="via">'+(o.real?t('via')+' <b>Aviasales</b> · ':'')+t('priceMayDiffer')+'</div></div></article>';
   }).join("");
 }
 
