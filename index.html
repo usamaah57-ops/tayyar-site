@@ -221,7 +221,7 @@ footer .fine{opacity:.75;font-size:12px;border-top:1px solid rgba(255,255,255,.1
   .form-grid{grid-template-columns:1fr 44px 1fr;gap:8px}
   .field .box{padding:0 9px;gap:4px}
   .field .box svg{display:none}
-  .field input,.field select{font-size:13.5px}
+  .field input,.field select{font-size:16px}
   .form-grid .field.date{grid-column:auto}
   .form-grid .field.date.dep{grid-column:1/3}
   .form-grid .field.date.ret{grid-column:3/4}
@@ -511,6 +511,7 @@ var CITIES = [
  ["طرابلس","ليبيا","TIP"],["الخرطوم","السودان","KRT"],["نيروبي","كينيا","NBO"],["جوهانسبرغ","جنوب أفريقيا","JNB"],
  ["ساو باولو","البرازيل","GRU"],["بوينس آيرس","الأرجنتين","EZE"],["مكسيكو سيتي","المكسيك","MEX"],["كانكون","المكسيك","CUN"]
 ];
+var CITY_EN={BGW:"Baghdad",BSR:"Basra",EBL:"Erbil",ISU:"Sulaymaniyah",NJF:"Najaf",KIK:"Kirkuk",CAI:"Cairo",SSH:"Sharm El Sheikh",HRG:"Hurghada",HBE:"Alexandria",LXR:"Luxor",ASW:"Aswan",DXB:"Dubai",AUH:"Abu Dhabi",SHJ:"Sharjah",DOH:"Doha",RUH:"Riyadh",JED:"Jeddah",DMM:"Dammam",MED:"Medina",KWI:"Kuwait",BAH:"Manama",MCT:"Muscat",AMM:"Amman",BEY:"Beirut",DAM:"Damascus",IST:"Istanbul",AYT:"Antalya",ESB:"Ankara",TZX:"Trabzon",BJV:"Bodrum",ADB:"Izmir",IKA:"Tehran",MHD:"Mashhad",GYD:"Baku",TBS:"Tbilisi",EVN:"Yerevan",LHR:"London",MAN:"Manchester",CDG:"Paris",NCE:"Nice",AMS:"Amsterdam",BER:"Berlin",MUC:"Munich",FRA:"Frankfurt",FCO:"Rome",MXP:"Milan",MAD:"Madrid",BCN:"Barcelona",VIE:"Vienna",ZRH:"Zurich",ATH:"Athens",LCA:"Larnaca",ARN:"Stockholm",CPH:"Copenhagen",OSL:"Oslo",DUB:"Dublin",WAW:"Warsaw",PRG:"Prague",BUD:"Budapest",SVO:"Moscow",BKK:"Bangkok",HKT:"Phuket",KUL:"Kuala Lumpur",SIN:"Singapore",DPS:"Bali",CGK:"Jakarta",MLE:"Maldives",CMB:"Colombo",DEL:"Delhi",BOM:"Mumbai",KHI:"Karachi",DAC:"Dhaka",PEK:"Beijing",PVG:"Shanghai",CAN:"Guangzhou",HKG:"Hong Kong",HND:"Tokyo",ICN:"Seoul",SYD:"Sydney",MEL:"Melbourne",JFK:"New York",LAX:"Los Angeles",ORD:"Chicago",IAH:"Houston",MIA:"Miami",SFO:"San Francisco",YYZ:"Toronto",YVR:"Vancouver",CMN:"Casablanca",RAK:"Marrakech",TUN:"Tunis",ALG:"Algiers",TIP:"Tripoli",KRT:"Khartoum",NBO:"Nairobi",JNB:"Johannesburg",GRU:"Sao Paulo",EZE:"Buenos Aires",MEX:"Mexico City",CUN:"Cancun"};
 var AIRLINES = [
  ["مصر للطيران","MS","#0b4ea2"],["الخطوط العراقية","IA","#0a7a4b"],["طيران الإمارات","EK","#c8102e"],
  ["الخطوط القطرية","QR","#5c0632"],["الخطوط التركية","TK","#e81932"],["فلاي دبي","FZ","#ff6a2b"],
@@ -551,7 +552,7 @@ function parseCity(v){
   v=(v||"").trim(); if(!v) return null;
   var m=v.match(/\(([A-Z]{3})\)/);
   for(var i=0;i<CITIES.length;i++){
-    if((m && CITIES[i][2]===m[1]) || v===CITIES[i][0] || v.indexOf(CITIES[i][0])===0)
+    if((m && CITIES[i][2]===m[1]) || v.toUpperCase()===CITIES[i][2] || v===CITIES[i][0] || v.indexOf(CITIES[i][0])===0 || v.toLowerCase()===(CITY_EN[CITIES[i][2]]||"").toLowerCase())
       return {name:CITIES[i][0],country:CITIES[i][1],code:CITIES[i][2]};
   }
   /* أي مدينة بالعالم حتى لو مو بالقائمة */
@@ -567,7 +568,8 @@ function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"
 (function init(){
   var dl=$("cities");
   CITIES.forEach(function(c){ var o=document.createElement("option");
-    o.value=c[0]+" ("+c[2]+")"; o.label=c[1]; dl.appendChild(o); });
+    o.value=c[0]+" ("+c[2]+")"; o.label=c[1]; dl.appendChild(o);
+    if(CITY_EN[c[2]]){var o2=document.createElement("option");o2.value=CITY_EN[c[2]]+" ("+c[2]+")";o2.label=c[1];dl.appendChild(o2);} });
   var t=todayISO();
   ["depDate","retDate","checkIn","checkOut"].forEach(function(id){ $(id).min=t; });
   $("depDate").value=addDays(t,14); $("retDate").value=addDays(t,21);
@@ -666,15 +668,16 @@ function cabinName(c){ return t(c); }
 
 async function searchFlightsReal(){
   var s=state.lastSearch;
+  if(s.cabin!=="economy"){state.realPrices=false;generateFlights();toast(t("fallback"));renderResults();return;}
   try{
     var q=new URLSearchParams({origin:s.from.code,destination:s.to.code,depart_date:s.dep,currency:"usd"});
     if(s.ret)q.set("return_date",s.ret);
     var r=await fetch("/api/flights?"+q); var d=await r.json();
     if(!r.ok||!d.offers||!d.offers.length) throw new Error(d.error||"no offers");
     state.offers=d.offers.map(function(x,i){
-      var dep=new Date(x.departure_at), depMin=isNaN(dep)?600:dep.getHours()*60+dep.getMinutes();
+      var hasTime=/T\d{2}:\d{2}/.test(x.departure_at||""), dep=new Date(x.departure_at), depMin=hasTime&&!isNaN(dep)?dep.getHours()*60+dep.getMinutes():null;
       var ai=AIRLINES.find(a=>a[1]===x.airline)||[x.airline||"Aviasales",x.airline||"AV","#0b4ea2"];
-      return {id:"r"+i,airline:ai[0],code:ai[1],color:ai[2],flightNo:(x.airline||"")+" "+(x.flight_number||""),depMin:depMin,arrMin:depMin+180,dur:180,stops:x.transfers||0,via:"",price:x.price,seller:"Aviasales",bags:t("checkBags"),link:x.link,real:true};
+      return {id:"r"+i,airline:ai[0],code:ai[1],color:ai[2],flightNo:[x.airline,x.flight_number].filter(Boolean).join(" "),depMin:depMin,arrMin:null,dur:null,stops:x.transfers||0,via:"",price:x.price,seller:"Aviasales",bags:t("checkBags"),link:x.link,real:true};
     });
     state.realPrices=true;toast(t("real"));
   }catch(e){ state.realPrices=false;generateFlights(); toast(t("fallback")); }
@@ -712,12 +715,12 @@ function generateFlights(){
   }
   state.offers=offers;
 }
-function fmtTime(min){
+function fmtTime(min){ if(min===null||min===undefined) return "--:--";
   var d=Math.floor(min/1440), m=min%1440;
   var h=Math.floor(m/60), mm=m%60;
   return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm + (d? ' <span style="font-size:12px;color:var(--accent)">+'+d+' '+t("day")+'</span>':"");
 }
-function fmtDur(min){ return Math.floor(min/60)+" "+t("h")+" "+(min%60? (min%60)+" "+t("m"):""); }
+function fmtDur(min){ if(!min) return "—"; return Math.floor(min/60)+" "+t("h")+" "+(min%60? (min%60)+" "+t("m"):""); }
 function paxTotal(price,s){
   return price*(s.pax.adults + s.pax.children*0.75 + s.pax.infants*0.1);
 }
@@ -775,8 +778,8 @@ function sortButtons(){
   var s=state.lastSearch;
   if(s.type==="flights"){
     var cheapest=Math.min.apply(null,state.offers.map(function(o){return o.price;}));
-    var fastest=Math.min.apply(null,state.offers.map(function(o){return o.dur;}));
-    var best=state.offers.slice().sort(function(a,b){return (a.price/cheapest+a.dur/fastest)-(b.price/cheapest+b.dur/fastest);})[0];
+    var fastest=Math.min.apply(null,state.offers.map(function(o){return o.dur||Infinity;}));
+    var best=state.offers.slice().sort(function(a,b){return (a.price/cheapest+(a.dur||fastest)/fastest)-(b.price/cheapest+(b.dur||fastest)/fastest);})[0];
     return [["cheapest",t("cheapest"),money(paxTotal(cheapest,s))],["fastest",t("fastest"),fmtDur(fastest)],["best",t("best"),money(paxTotal(best.price,s))+" · "+fmtDur(best.dur)]]
       .map(function(x){ return '<button type="button" class="sort-btn'+(state.sort===x[0]?" active":"")+'" onclick="setSort(\''+x[0]+'\')">'+x[1]+'<small>'+x[2]+'</small></button>'; }).join("");
   }
@@ -859,11 +862,11 @@ function renderFlights(){
     return paxTotal(o.price,s)<=state.maxPrice+0.5;
   });
   var cheapest=Math.min.apply(null,state.offers.map(function(o){return o.price;}));
-  var fastest=Math.min.apply(null,state.offers.map(function(o){return o.dur;}));
+  var fastest=Math.min.apply(null,state.offers.map(function(o){return o.dur||Infinity;}));
   list.sort(function(a,b){
     if(state.sort==="cheapest") return a.price-b.price;
-    if(state.sort==="fastest") return a.dur-b.dur;
-    return (a.price/cheapest+a.dur/fastest)-(b.price/cheapest+b.dur/fastest);
+    if(state.sort==="fastest") return (a.dur||Infinity)-(b.dur||Infinity);
+    return (a.price/cheapest+(a.dur||fastest)/fastest)-(b.price/cheapest+(b.dur||fastest)/fastest);
   });
   if(!list.length){
     $("resultsList").innerHTML='<div class="empty"><div class="big">🔍</div>'+t('noFlights')+'</div>';
