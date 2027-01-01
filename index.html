@@ -55,6 +55,10 @@ button{cursor:pointer}
   background:rgba(4,28,69,.55);border:1px solid rgba(255,209,102,.55);border-radius:14px;padding:11px 16px;
   font-size:13.5px;line-height:1.7;text-align:right}
 .proto-banner b{color:#ffd166;white-space:nowrap}
+[dir=ltr] .proto-banner{text-align:left}
+[dir=ltr] .dest{text-align:left}
+[dir=ltr] .offer-side{text-align:center}
+[dir=ltr] body{font-family:system-ui,sans-serif}
 
 /* ---------- Search card ---------- */
 .search-zone{position:relative;z-index:4;margin-top:26px;padding-bottom:44px}
@@ -264,7 +268,7 @@ footer .fine{opacity:.75;font-size:12px;border-top:1px solid rgba(255,255,255,.1
         <span>طيّار<small>TAYYAR · قارن واحجز أرخص</small></span>
       </div>
       <div class="top-actions">
-        <button class="pill-btn" type="button" onclick="toast('العربية هي اللغة الحالية — الإنجليزية قريباً')">العربية · USD $</button>
+        <button class="pill-btn" id="langBtn" type="button" onclick="toggleLang()">English · USD $</button>
         <button class="pill-btn solid" type="button" onclick="toast('تسجيل الدخول يتوفر عند إطلاق الموقع الرسمي')">دخول</button>
       </div>
     </div>
@@ -454,6 +458,44 @@ footer .fine{opacity:.75;font-size:12px;border-top:1px solid rgba(255,255,255,.1
 
 <script>
 "use strict";
+
+var LANG=localStorage.getItem("tayyar_lang")||"ar";
+var T={
+ar:{title:"طيّار — أرخص الطيران والفنادق",tagline:"TAYYAR · قارن واحجز أرخص",login:"دخول",hero1:"وين ما تريد تسافر…",hero2:"نلگيلك ",heroHl:"أرخص سعر",heroP:"طيّار يبحث بكل دول العالم ويقارن أسعار الطيران والفنادق من عشرات المواقع، ويعرض لك الأرخص والموقع الناشر للسعر — والحجز يتم مباشرة عندهم.",protoB:"نموذج تجريبي:",proto:" الأسعار المعروضة للعرض إلى أن يتصل Travelpayouts API فتصير لحظية والحجز فعلياً.",flights:"✈️ طيران",hotels:"🏨 فنادق",round:"ذهاب وعودة",one:"ذهاب فقط",cheapMonth:"أرخص شهر 📅",from:"من",to:"إلى — أي دولة بالعالم",dep:"تاريخ الذهاب",ret:"تاريخ العودة",adults:"بالغون (12+)",children:"أطفال (2–11)",infants:"رضّع (أقل من 2)",cabin:"الدرجة",searchF:"ابحث عن أرخص رحلة",searchH:"ابحث عن أرخص فندق",noteF:"نكتب اسم أي مدينة أو دولة بالعالم — جرّب: دبي، لندن، بانكوك، نيويورك…",noteH:"فنادق ومنتجعات وشقق بكل دول العالم، مرتبة من الأرخص.",dest:"الوجهة — مدينة أو دولة",checkin:"تسجيل الدخول",checkout:"تسجيل الخروج",guests:"الضيوف والغرف",demo:"🧪 أسعار تجريبية للعرض",near:"أسعار الأيام القريبة — اختر الأرخص:",dealsH:"وجهات يحبها المسافرون 🌍",dealsP:"اضغط أي وجهة وعبّي البحث تلقائياً — الأسعار «ابتداءً من» تجريبية للعرض.",howH:"شلون يشتغل طيّار؟",howP:"نفس فكرة Skyscanner، بس بالعربي وبذوقنا.",s1:"ابحث",s1p:"اكتب مدينة المغادرة والوصول بأي دولة بالعالم، واختار التواريخ وعدد المسافرين.",s2:"قارن",s2p:"نجمع الأسعار من شركات الطيران ومواقع الحجز ونرتبها من الأرخص، مع اسم الموقع الناشر لكل سعر.",s3:"احجز",s3p:"اضغط «احجز» وتنتقل لموقع الحجز نفسه تكمل الدفع هناك — بدون أي رسوم إضافية من طيّار.",foot:"طيّار محرك بحث ومقارنة لأسعار الطيران والفنادق بكل دول العالم. الأسعار الحقيقية تأتي من Travelpayouts والحجز عند الموقع الناشر.",fine:"قريباً كتطبيق على آيفون وأندرويد · الأسعار بالدولار الأمريكي (USD)",navSearch:"بحث",navDeals:"وجهات",navFav:"المفضلة",navHow:"شلون يشتغل",modalT:"هذا نموذج تجريبي",ok:"تمام، فهمت",loginSoon:"تسجيل الدخول يتوفر عند إطلاق الموقع الرسمي",monthSoon:"البحث عن أرخص شهر يتوفر مع ربط الـ API",swapped:"بدّلنا المغادرة والوصول ⇄",real:"أسعار حقيقية من Aviasales ✅",fallback:"ما وصلت أسعار حقيقية — نعرض أسعاراً تجريبية",book:"احجز ←",via:"السعر من موقع",perPerson:"للشخص",direct:"مباشرة",stop1:"توقف واحد",stop2:"توقفان",cheapest:"الأرخص",fastest:"الأسرع",best:"الأفضل",all:"الكل",stops:"التوقفات:",maxPrice:"أقصى سعر:",noFlights:"ما لگينا رحلات بهاي الفلاتر — جرّب ترفع أقصى سعر أو تغيّر التوقفات.",noHotels:"ما لگينا فنادق بهاي الفلاتر — جرّب ترفع أقصى سعر أو تقلل النجوم.",returnL:"عودة",oneWay:"ذهاب فقط",adult:"بالغ",child:"طفل",infant:"رضيع",classL:"درجة",economy:"سياحية",premium:"سياحية مميزة",business:"رجال أعمال",first:"أولى",bags23:"حقيبة 23 كغم مشمولة",bagsCab:"حقيبة مقصورة فقط",checkBags:"تحقق من الأمتعة عند الحجز",day:"يوم",h:"س",m:"د",hotelsIn:"فنادق",nights:"ليالٍ",guestsL:"ضيوف",room:"غرفة",rooms:"غرفتان",perNight:"لليلة",starsL:"النجوم:",maxStay:"أقصى سعر للإقامة:",rating:"الأعلى تقييماً",mostStars:"الأكثر نجوماً",reviews:"تقييم",kmCenter:"كم عن المركز",breakfast:"إفطار مشمول",hotel:"فندق",fromPrice:"طيران ابتداءً من",demoWord:"تجريبي",favAdd:"انحفظ بالمفضلة ❤️",favRemove:"انشال من المفضلة",favEmpty:"المفضلة فارغة — اضغط القلب على أي عرض",favHave:"عندك {n} عنصر بالمفضلة ❤️",bookModal:"بالنسخة الرسمية، زر الحجز يودّيك مباشرة إلى {seller} حتى تكمل حجز {what} وتدفع هناك بنفس السعر المعروض.",trip:"رحلة",stay:"إقامتك في",errCities:"اكتب مدينة المغادرة والوصول أولاً.",errSame:"مدينة المغادرة والوصول نفسها — اختر وجهة مختلفة.",errDep:"اختر تاريخ الذهاب.",errRet:"تاريخ العودة لازم يكون بعد تاريخ الذهاب.",errDest:"اكتب مدينة أو دولة الوجهة.",errDates:"تاريخ الخروج لازم يكون بعد تاريخ الدخول.",fromPh:"مدينة المغادرة",toPh:"وين رايح؟",hotelPh:"وين تريد تنام؟"},
+en:{title:"Tayyar — Cheapest Flights & Hotels",tagline:"TAYYAR · Compare & book for less",login:"Log in",hero1:"Wherever you want to go…",hero2:"we'll find the ",heroHl:"cheapest price",heroP:"Tayyar searches every country in the world and compares flight and hotel prices from dozens of sites, showing you the cheapest and which site published it — booking happens directly with them.",protoB:"Prototype:",proto:" Prices shown are for display until the Travelpayouts API is connected, then they become live with real booking.",flights:"✈️ Flights",hotels:"🏨 Hotels",round:"Round trip",one:"One way",cheapMonth:"Cheapest month 📅",from:"From",to:"To — any country in the world",dep:"Departure date",ret:"Return date",adults:"Adults (12+)",children:"Children (2–11)",infants:"Infants (under 2)",cabin:"Class",searchF:"Search cheapest flight",searchH:"Search cheapest hotel",noteF:"Type any city or country in the world — try Dubai, London, Bangkok, New York…",noteH:"Hotels, resorts and apartments worldwide, sorted cheapest first.",dest:"Destination — city or country",checkin:"Check-in",checkout:"Check-out",guests:"Guests & rooms",demo:"🧪 Demo prices for display",near:"Prices on nearby days — pick the cheapest:",dealsH:"Destinations travellers love 🌍",dealsP:"Tap a destination to fill the search — “from” prices are demo.",howH:"How does Tayyar work?",howP:"Like Skyscanner, but in Arabic and English, our way.",s1:"Search",s1p:"Enter departure and arrival in any country, pick dates and travellers.",s2:"Compare",s2p:"We gather prices from airlines and booking sites and sort cheapest first, with the publishing site for each price.",s3:"Book",s3p:"Tap “Book” and finish payment on the booking site itself — no extra fees from Tayyar.",foot:"Tayyar is a search and comparison engine for flights and hotels worldwide. Live prices come from Travelpayouts and booking is with the publishing site.",fine:"Coming soon as an iPhone & Android app · Prices in USD",navSearch:"Search",navDeals:"Destinations",navFav:"Favourites",navHow:"How it works",modalT:"This is a prototype",ok:"Got it",loginSoon:"Log in will be available at official launch",monthSoon:"Cheapest-month search comes with the API",swapped:"Swapped departure and arrival ⇄",real:"Live prices from Aviasales ✅",fallback:"No live prices received — showing demo prices",book:"Book →",via:"Price from",perPerson:"per person",direct:"Direct",stop1:"1 stop",stop2:"2 stops",cheapest:"Cheapest",fastest:"Fastest",best:"Best",all:"All",stops:"Stops:",maxPrice:"Max price:",noFlights:"No flights match these filters — raise max price or change stops.",noHotels:"No hotels match these filters — raise max price or lower stars.",returnL:"return",oneWay:"one way",adult:"adult",child:"child",infant:"infant",classL:"class",economy:"Economy",premium:"Premium economy",business:"Business",first:"First",bags23:"23 kg bag included",bagsCab:"Cabin bag only",checkBags:"Check baggage at booking",day:"day",h:"h",m:"m",hotelsIn:"Hotels in",nights:"nights",guestsL:"guests",room:"room",rooms:"2 rooms",perNight:"per night",starsL:"Stars:",maxStay:"Max stay price:",rating:"Top rated",mostStars:"Most stars",reviews:"reviews",kmCenter:"km from centre",breakfast:"breakfast included",hotel:"Hotel",fromPrice:"Flights from",demoWord:"demo",favAdd:"Saved to favourites ❤️",favRemove:"Removed from favourites",favEmpty:"Favourites empty — tap the heart on any offer",favHave:"You have {n} favourites ❤️",bookModal:"In the official version, Book takes you directly to {seller} to complete your {what} booking and pay there at the shown price.",trip:"trip",stay:"stay in",errCities:"Enter departure and arrival cities first.",errSame:"Departure and arrival are the same — pick a different destination.",errDep:"Pick a departure date.",errRet:"Return date must be after departure.",errDest:"Enter a destination city or country.",errDates:"Check-out must be after check-in.",fromPh:"Departure city",toPh:"Where to?",hotelPh:"Where do you want to stay?"}
+};
+function t(k){return (T[LANG]&&T[LANG][k])||T.ar[k]||k;}
+function toggleLang(){LANG=LANG==="ar"?"en":"ar";localStorage.setItem("tayyar_lang",LANG);applyLang();}
+function setText(sel,txt){var e=document.querySelector(sel);if(e)e.textContent=txt;}
+function applyLang(){
+ document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";document.title=t("title");
+ $("langBtn").textContent=LANG==="ar"?"English · USD $":"العربية · USD $";
+ setText(".logo small",t("tagline"));setText(".top-actions .solid",t("login"));
+ document.querySelector(".top-actions .solid").onclick=function(){toast(t("loginSoon"));};
+ var h1=document.querySelector(".hero-copy h1");h1.innerHTML=t("hero1")+"<br>"+t("hero2")+'<span class="hl">'+t("heroHl")+"</span>";
+ setText(".hero-copy p",t("heroP"));
+ document.querySelector(".proto-banner span:last-child").innerHTML="<b>"+t("protoB")+"</b>"+t("proto");
+ setText("#tabFlights",t("flights"));setText("#tabHotels",t("hotels"));
+ setText("#tripRound",t("round"));setText("#tripOne",t("one"));
+ var chips=document.querySelectorAll(".trip-types .chip");chips[2].textContent=t("cheapMonth");chips[2].onclick=function(){toast(t("monthSoon"));};
+ var labels=document.querySelectorAll("#flightForm label");[t("from"),t("to"),t("dep"),t("ret"),t("adults"),t("children"),t("infants"),t("cabin")].forEach(function(v,i){labels[i].textContent=v;});
+ var hlabels=document.querySelectorAll("#hotelForm label");[t("dest"),t("checkin"),t("checkout"),t("guests")].forEach(function(v,i){hlabels[i].textContent=v;});
+ $("fromCity").placeholder=t("fromPh");$("toCity").placeholder=t("toPh");$("hotelCity").placeholder=t("hotelPh");
+ var g=$("guests").options;var gv=LANG==="ar"?["ضيفان · غرفة","ضيف · غرفة","3 ضيوف · غرفة","4 ضيوف · غرفتان","ضيفان · غرفتان","5 ضيوف · غرفتان"]:["2 guests · 1 room","1 guest · 1 room","3 guests · 1 room","4 guests · 2 rooms","2 guests · 2 rooms","5 guests · 2 rooms"];gv.forEach(function(v,i){g[i].text=v;});var cab=$("cabin").options;[t("economy"),t("premium"),t("business"),t("first")].forEach(function(v,i){cab[i].text=v;});
+ document.querySelector("#flightForm .search-btn").lastChild.textContent=" "+t("searchF");
+ document.querySelector("#hotelForm .search-btn").lastChild.textContent=" "+t("searchH");
+ setText("#flightForm .form-note",t("noteF"));setText("#hotelForm .form-note",t("noteH"));
+ setText("#resultsSection .chip",t("demo"));setText("#calWrap .route-sub",t("near"));
+ setText("#deals h2",t("dealsH"));setText("#deals .sec-head p",t("dealsP"));
+ setText("#how h2",t("howH"));setText("#how .sec-head p",t("howP"));
+ var steps=document.querySelectorAll(".step");[[t("s1"),t("s1p")],[t("s2"),t("s2p")],[t("s3"),t("s3p")]].forEach(function(v,i){steps[i].querySelector("h3").textContent=v[0];steps[i].querySelector("p").textContent=v[1];});
+ setText("footer p",t("foot"));setText("footer .fine",t("fine"));
+ var nav=document.querySelectorAll(".bottom-nav button");[t("navSearch"),t("navDeals"),null,t("navHow")].forEach(function(v,i){if(v)nav[i].lastChild.textContent=v;});
+ nav[2].childNodes[1].textContent=t("navFav")+" ";
+ setText("#modalTitle",t("modalT"));setText(".modal .close-btn",t("ok"));
+ renderDestinations();if(state.lastSearch)renderResults();
+}
+
 /* ================= Data: cities worldwide ================= */
 var CITIES = [
  ["بغداد","العراق","BGW"],["البصرة","العراق","BSR"],["أربيل","العراق","EBL"],["السليمانية","العراق","ISU"],["النجف","العراق","NJF"],["كركوك","العراق","KIK"],
@@ -491,6 +533,7 @@ var HOTEL_SELLERS = ["Booking.com","Agoda","Hotels.com","Expedia","Trip.com","م
 var HOTEL_NAMES = ["بلازا","رويال","النخيل","المارينا","الشرق","السلام","الواحة","الكورنيش","الجراند","الليالي","الفيروز","الأفق"];
 var AMENITIES = ["واي فاي مجاني","مسبح","إفطار مشمول","قرب الشاطئ","صالة رياضة","إلغاء مجاني","موقف سيارات","سبا","مطعم","إطلالة بحرية"];
 
+var MARKER=""; fetch("/api/config").then(r=>r.json()).then(c=>MARKER=c.marker||"").catch(()=>{});
 var state = { tab:"flights", trip:"round", sort:"cheapest", stops:"all", maxPrice:null,
               hotelSort:"cheapest", minStars:0, offers:[], hotels:[], favs:{}, lastSearch:null };
 
@@ -504,11 +547,11 @@ function money(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
 function fmtDate(iso){
   if(!iso) return "";
   var d=new Date(iso+"T12:00:00");
-  return d.toLocaleDateString("ar-IQ",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  return d.toLocaleDateString(LANG==="ar"?"ar-IQ":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 }
 function fmtDateShort(iso){
   var d=new Date(iso+"T12:00:00");
-  var days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  var days=LANG==="ar"?["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   return days[d.getDay()]+"<br>"+d.getDate()+"/"+(d.getMonth()+1);
 }
 function addDays(iso,n){ var d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n);
@@ -564,7 +607,7 @@ function setTrip(t){
 }
 function swapCities(){
   var a=$("fromCity").value; $("fromCity").value=$("toCity").value; $("toCity").value=a;
-  toast("بدّلنا المغادرة والوصول ⇄");
+  toast(t("swapped"));
 }
 function navGo(id,btn){
   document.querySelectorAll(".bottom-nav button").forEach(function(b){b.classList.remove("active");});
@@ -601,12 +644,12 @@ function destArt(d){
     +'<rect y="118" width="300" height="52" fill="rgba(4,28,69,.38)"/>'
     +(shapes[d.icon]||"")+'</svg>';
 }
+var DEST_EN={CAI:["Cairo","Egypt"],DXB:["Dubai","UAE"],IST:["Istanbul","Türkiye"],SSH:["Sharm El Sheikh","Egypt"],AMM:["Amman","Jordan"],BKK:["Bangkok","Thailand"],LHR:["London","UK"],MLE:["Maldives","Maldives"]};
 function renderDestinations(){
   $("destGrid").innerHTML = DESTS.map(function(d){
     return '<button type="button" class="dest" onclick="pickDest(\''+d.city+' ('+d.code+')\')" aria-label="ابحث عن رحلات إلى '+d.city+'">'
       +'<span class="art">'+destArt(d)+'</span>'
-      +'<span class="info"><span class="city">'+d.city+'</span> '
-      +'<span class="country">'+d.country+'</span><br>'
+      +'<span class="info"><span class="city">'+(LANG==="en"?DEST_EN[d.code][0]:d.city)+'</span> '+(LANG==="en"?DEST_EN[d.code][1]:d.country)+'<br>'
       +'<span class="from">طيران ابتداءً من <b>'+money(d.price)+'</b> تجريبي</span></span></button>';
   }).join("");
 }
@@ -622,18 +665,41 @@ $("flightForm").addEventListener("submit",function(e){
   var dep=$("depDate").value, ret=$("retDate").value, err=$("flightError");
   err.style.display="none";
   function fail(m){ err.textContent=m; err.style.display="block"; }
-  if(!from||!to) return fail("اكتب مدينة المغادرة والوصول أولاً.");
-  if(from.code===to.code && from.name===to.name) return fail("مدينة المغادرة والوصول نفسها — اختر وجهة مختلفة.");
-  if(!dep) return fail("اختر تاريخ الذهاب.");
-  if(state.trip==="round" && (!ret || ret<dep)) return fail("تاريخ العودة لازم يكون بعد تاريخ الذهاب.");
+  if(!from||!to) return fail(t("errCities"));
+  if(from.code===to.code && from.name===to.name) return fail(t("errSame"));
+  if(!dep) return fail(t("errDep"));
+  if(state.trip==="round" && (!ret || ret<dep)) return fail(t("errRet"));
   var pax={adults:+$("adults").value,children:+$("children").value,infants:+$("infants").value};
   state.lastSearch={type:"flights",from:from,to:to,dep:dep,ret:state.trip==="round"?ret:null,pax:pax,cabin:$("cabin").value};
   state.sort="cheapest"; state.stops="all"; state.maxPrice=null;
-  generateFlights(); renderResults();
+  searchFlightsReal(); 
   $("resultsSection").scrollIntoView({behavior:"smooth"});
 });
 function cabinMult(c){ return {economy:1,premium:1.45,business:2.6,first:4.1}[c]||1; }
-function cabinName(c){ return {economy:"سياحية",premium:"سياحية مميزة",business:"رجال أعمال",first:"أولى"}[c]||c; }
+function cabinName(c){ return t(c); }
+
+async function searchFlightsReal(){
+  var s=state.lastSearch;
+  try{
+    var q=new URLSearchParams({origin:s.from.code,destination:s.to.code,depart_date:s.dep,currency:"usd"});
+    if(s.ret)q.set("return_date",s.ret);
+    var r=await fetch("/api/flights?"+q); var d=await r.json();
+    if(!r.ok||!d.offers||!d.offers.length) throw new Error(d.error||"no offers");
+    state.offers=d.offers.map(function(x,i){
+      var dep=new Date(x.departure_at), depMin=isNaN(dep)?600:dep.getHours()*60+dep.getMinutes();
+      var ai=AIRLINES.find(a=>a[1]===x.airline)||[x.airline||"Aviasales",x.airline||"AV","#0b4ea2"];
+      return {id:"r"+i,airline:ai[0],code:ai[1],color:ai[2],flightNo:(x.airline||"")+" "+(x.flight_number||""),depMin:depMin,arrMin:depMin+180,dur:180,stops:x.transfers||0,via:"",price:x.price,seller:"Aviasales",bags:t("checkBags"),link:x.link,real:true};
+    });
+    toast(t("real"));
+  }catch(e){ generateFlights(); toast(t("fallback")); }
+  renderResults();
+}
+function bookingLink(o){
+  if(o.link) return o.link+(MARKER?(o.link.includes("?")?"&":"?")+"marker="+encodeURIComponent(MARKER):"");
+  var s=state.lastSearch, f=d=>d.slice(8,10)+d.slice(5,7);
+  var path=s.from.code+f(s.dep)+s.to.code+(s.ret?f(s.ret):"")+s.pax.adults+(s.pax.children||"")+(s.pax.infants||"");
+  return "https://www.aviasales.com/search/"+path+(MARKER?"?marker="+encodeURIComponent(MARKER):"");
+}
 function generateFlights(){
   var s=state.lastSearch;
   var rnd=seeded(hash(s.from.code+s.to.code+s.dep+s.cabin));
@@ -655,7 +721,7 @@ function generateFlights(){
       depMin:depMin, arrMin:depMin+dur, dur:dur, stops:stops,
       via: stops? CITIES[Math.floor(rnd()*CITIES.length)][0] : "",
       price:price, seller:SELLERS[Math.floor(rnd()*SELLERS.length)],
-      bags: rnd()<0.7 ? "حقيبة 23 كغم مشمولة" : "حقيبة مقصورة فقط"
+      bags: rnd()<0.7 ? t("bags23") : t("bagsCab")
     });
   }
   state.offers=offers;
@@ -663,16 +729,16 @@ function generateFlights(){
 function fmtTime(min){
   var d=Math.floor(min/1440), m=min%1440;
   var h=Math.floor(m/60), mm=m%60;
-  return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm + (d? ' <span style="font-size:12px;color:var(--accent)">+'+d+' يوم</span>':"");
+  return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm + (d? ' <span style="font-size:12px;color:var(--accent)">+'+d+' '+t("day")+'</span>':"");
 }
-function fmtDur(min){ return Math.floor(min/60)+" س "+(min%60? (min%60)+" د":""); }
+function fmtDur(min){ return Math.floor(min/60)+" "+t("h")+" "+(min%60? (min%60)+" "+t("m"):""); }
 function paxTotal(price,s){
   return price*(s.pax.adults + s.pax.children*0.75 + s.pax.infants*0.1);
 }
 function paxLabel(s){
-  var parts=[s.pax.adults+" بالغ"];
-  if(s.pax.children) parts.push(s.pax.children+" طفل");
-  if(s.pax.infants) parts.push(s.pax.infants+" رضيع");
+  var parts=[s.pax.adults+" "+t("adult")];
+  if(s.pax.children) parts.push(s.pax.children+" "+t("child"));
+  if(s.pax.infants) parts.push(s.pax.infants+" "+t("infant"));
   return parts.join(" · ");
 }
 
@@ -683,8 +749,8 @@ $("hotelForm").addEventListener("submit",function(e){
   var ci=$("checkIn").value, co=$("checkOut").value, err=$("hotelError");
   err.style.display="none";
   function fail(m){ err.textContent=m; err.style.display="block"; }
-  if(!city) return fail("اكتب مدينة أو دولة الوجهة.");
-  if(!ci||!co||co<=ci) return fail("تاريخ الخروج لازم يكون بعد تاريخ الدخول.");
+  if(!city) return fail(t("errDest"));
+  if(!ci||!co||co<=ci) return fail(t("errDates"));
   var g=$("guests").value.split("-");
   state.lastSearch={type:"hotels",city:city,ci:ci,co:co,guests:+g[0],rooms:+g[1],
     nights:Math.round((new Date(co)-new Date(ci))/86400000)};
@@ -703,7 +769,7 @@ function generateHotels(){
     var am=[]; var pool=AMENITIES.slice();
     for(var j=0;j<4;j++) am.push(pool.splice(Math.floor(rnd()*pool.length),1)[0]);
     hotels.push({
-      id:"h"+i, name:"فندق "+HOTEL_NAMES[Math.floor(rnd()*HOTEL_NAMES.length)]+" "+s.city.name,
+      id:"h"+i, name:t("hotel")+" "+HOTEL_NAMES[Math.floor(rnd()*HOTEL_NAMES.length)]+" "+s.city.name,
       stars:stars, rating:(7.4+rnd()*2.3).toFixed(1), reviews:180+Math.floor(rnd()*4200),
       dist:(0.3+rnd()*6).toFixed(1), price:base*(0.75+rnd()*1.5)*(stars/4),
       seller:HOTEL_SELLERS[Math.floor(rnd()*HOTEL_SELLERS.length)],
@@ -725,12 +791,10 @@ function sortButtons(){
     var cheapest=Math.min.apply(null,state.offers.map(function(o){return o.price;}));
     var fastest=Math.min.apply(null,state.offers.map(function(o){return o.dur;}));
     var best=state.offers.slice().sort(function(a,b){return (a.price/cheapest+a.dur/fastest)-(b.price/cheapest+b.dur/fastest);})[0];
-    return [["cheapest","الأرخص",money(paxTotal(cheapest,s))],
-            ["fastest","الأسرع",fmtDur(fastest)],
-            ["best","الأفضل",money(paxTotal(best.price,s))+" · "+fmtDur(best.dur)]]
+    return [["cheapest",t("cheapest"),money(paxTotal(cheapest,s))],["fastest",t("fastest"),fmtDur(fastest)],["best",t("best"),money(paxTotal(best.price,s))+" · "+fmtDur(best.dur)]]
       .map(function(x){ return '<button type="button" class="sort-btn'+(state.sort===x[0]?" active":"")+'" onclick="setSort(\''+x[0]+'\')">'+x[1]+'<small>'+x[2]+'</small></button>'; }).join("");
   }
-  return [["cheapest","الأرخص","لليلة"],["rating","الأعلى تقييماً",""],["stars","الأكثر نجوماً",""]]
+  return [["cheapest",t("cheapest"),t("perNight")],["rating",t("rating"),""],["stars",t("mostStars"),""]]
     .map(function(x){ return '<button type="button" class="sort-btn'+(state.hotelSort===x[0]?" active":"")+'" onclick="setHotelSort(\''+x[0]+'\')">'+x[1]+(x[2]?'<small>'+x[2]+'</small>':"")+'</button>'; }).join("");
 }
 function setSort(v){ state.sort=v; renderResults(); }
@@ -769,8 +833,8 @@ function favBtn(id){
   return '<button type="button" class="fav-btn'+(on?" on":"")+'" aria-label="حفظ بالمفضلة" onclick="toggleFav(\''+id+'\',this)">'+(on?"♥":"♡")+'</button>';
 }
 function toggleFav(id,btn){
-  if(state.favs[id]){ delete state.favs[id]; toast("انشال من المفضلة"); }
-  else { state.favs[id]=true; toast("انحفظ بالمفضلة ❤️"); }
+  if(state.favs[id]){ delete state.favs[id]; toast(t("favRemove")); }
+  else { state.favs[id]=true; toast(t("favAdd")); }
   var n=Object.keys(state.favs).length;
   $("favCount").textContent=n?"("+n+")":"";
   if(btn){ btn.classList.toggle("on",!!state.favs[id]); btn.textContent=state.favs[id]?"♥":"♡"; }
@@ -778,26 +842,26 @@ function toggleFav(id,btn){
 function showFavs(btn){
   navGo("top",btn);
   var n=Object.keys(state.favs).length;
-  toast(n? "عندك "+n+" عنصر بالمفضلة ❤️ (تنحفظ بحسابك عند الإطلاق)" : "المفضلة فارغة — اضغط القلب على أي عرض");
+  toast(n? t("favHave").replace("{n}",n) : t("favEmpty"));
 }
 function book(seller,what){
-  openModal("بالنسخة الرسمية، زر الحجز يودّيك مباشرة إلى "+seller+" حتى تكمل حجز "+what+" وتدفع هناك بنفس السعر المعروض. حالياً هذا نموذج للتصميم، والأسعار تجريبية إلى أن نربط Travelpayouts API.");
+  openModal(t("bookModal").replace("{seller}",seller).replace("{what}",what));
 }
 
 function renderFlights(){
   var s=state.lastSearch;
   $("resultsTitle").textContent=s.from.name+" ✈ "+s.to.name;
-  $("resultsSub").textContent=fmtDate(s.dep)+(s.ret?" ← عودة "+fmtDate(s.ret):" · ذهاب فقط")
-    +" · "+paxLabel(s)+" · درجة "+cabinName(s.cabin);
+  $("resultsSub").textContent=fmtDate(s.dep)+(s.ret?" ← "+t("returnL")+" "+fmtDate(s.ret):" · "+t("oneWay"))
+    +" · "+paxLabel(s)+" · "+t("classL")+" "+cabinName(s.cabin);
   renderCal();
   $("sortBar").innerHTML=sortButtons();
   var prices=state.offers.map(function(o){return paxTotal(o.price,s);});
   var lo=Math.floor(Math.min.apply(null,prices)), hi=Math.ceil(Math.max.apply(null,prices));
   if(state.maxPrice===null||state.maxPrice>hi) state.maxPrice=hi;
-  $("filtersBar").innerHTML='<span class="f-label">التوقفات:</span>'
-    +[["all","الكل"],["0","مباشر"],["1","توقف واحد"]].map(function(x){
+  $("filtersBar").innerHTML='<span class="f-label">'+t('stops')+'</span>'
+    +[["all",t("all")],["0",t("direct")],["1",t("stop1")]].map(function(x){
         return '<button type="button" class="chip'+(state.stops===x[0]?" active":"")+'" onclick="setStops(\''+x[0]+'\')">'+x[1]+'</button>';}).join("")
-    +'<span class="f-label" style="margin-inline-start:8px">أقصى سعر:</span>'
+    +'<span class="f-label" style="margin-inline-start:8px">'+t('maxPrice')+'</span>'
     +'<input type="range" min="'+lo+'" max="'+hi+'" value="'+state.maxPrice+'" step="5" aria-label="أقصى سعر" onchange="setMaxPrice(this.value)">'
     +'<span class="price-val">'+money(state.maxPrice)+'</span>';
 
@@ -813,16 +877,16 @@ function renderFlights(){
     return (a.price/cheapest+a.dur/fastest)-(b.price/cheapest+b.dur/fastest);
   });
   if(!list.length){
-    $("resultsList").innerHTML='<div class="empty"><div class="big">🔍</div>ما لگينا رحلات بهاي الفلاتر — جرّب ترفع أقصى سعر أو تغيّر التوقفات.</div>';
+    $("resultsList").innerHTML='<div class="empty"><div class="big">🔍</div>'+t('noFlights')+'</div>';
     return;
   }
   $("resultsList").innerHTML=list.map(function(o,idx){
     var total=paxTotal(o.price,s);
     var stopsHtml = o.stops===0
-      ? '<span class="stops-direct">مباشرة</span>'
-      : '<span class="stops-one">'+(o.stops===1?"توقف واحد":"توقفان")+' · '+esc(o.via)+'</span>';
+      ? '<span class="stops-direct">'+t('direct')+'</span>'
+      : '<span class="stops-one">'+(o.stops===1?t("stop1"):t("stop2"))+' · '+esc(o.via)+'</span>';
     return '<article class="offer'+(idx===0?" best":"")+'">'
-      +(idx===0?'<span class="best-tag">'+(state.sort==="fastest"?"⚡ الأسرع":"🏆 الأرخص")+'</span>':"")
+      +(idx===0?'<span class="best-tag">'+(state.sort==="fastest"?"⚡ "+t("fastest"):"🏆 "+t("cheapest"))+'</span>':"")
       +'<div><div class="airline"><span class="badge" style="background:'+o.color+'">'+o.code+'</span>'
       +'<span><span class="name">'+esc(o.airline)+'</span><br><span class="meta">'+o.flightNo+' · '+o.bags+'</span></span>'
       +favBtn(o.id+s.from.code+s.to.code)+'</div>'
@@ -830,25 +894,25 @@ function renderFlights(){
       +'<div class="path">'+fmtDur(o.dur)+'<div class="line"></div>'+stopsHtml+'</div>'
       +'<div style="text-align:left"><div class="time">'+fmtTime(o.arrMin)+'</div><div class="code">'+esc(s.to.name)+' · '+s.to.code+'</div></div></div></div>'
       +'<div class="offer-side"><div><div class="offer-price">'+money(total)+' <small>USD</small></div>'
-      +'<div class="per-person">'+money(o.price)+' للشخص · '+(s.ret?"ذهاب وعودة":"ذهاب فقط")+'</div></div>'
-      +'<button type="button" class="book-btn" onclick="book(\''+esc(o.seller)+'\',\'رحلة '+esc(s.from.name)+' – '+esc(s.to.name)+'\')">احجز ←</button>'
-      +'<div class="via">السعر من موقع <b>'+esc(o.seller)+'</b></div></div></article>';
+      +'<div class="per-person">'+money(o.price)+' '+t('perPerson')+' · '+(s.ret?t('round'):t('oneWay'))+'</div></div>'
+      +(o.real?'<a class="book-btn" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="'+esc(bookingLink(o))+'">'+t('book')+'</a>':'<button type="button" class="book-btn" data-seller="'+esc(o.seller)+'" onclick="book(this.dataset.seller,t(\'trip\'))">'+t('book')+'</button>')
+      +'<div class="via">'+t('via')+' <b>'+esc(o.seller)+'</b></div></div></article>';
   }).join("");
 }
 
 function renderHotels(){
   var s=state.lastSearch;
-  $("resultsTitle").textContent="فنادق "+s.city.name+(s.city.country?" · "+s.city.country:"");
-  $("resultsSub").textContent=fmtDate(s.ci)+" ← "+fmtDate(s.co)+" · "+s.nights+" ليالٍ · "+s.guests+" ضيوف · "+s.rooms+(s.rooms>1?" غرفتان":" غرفة");
+  $("resultsTitle").textContent=t("hotelsIn")+" "+s.city.name+(s.city.country?" · "+s.city.country:"");
+  $("resultsSub").textContent=fmtDate(s.ci)+" ← "+fmtDate(s.co)+" · "+s.nights+" "+t("nights")+" · "+s.guests+" "+t("guestsL")+" · "+s.rooms+" "+(s.rooms>1?t("rooms"):t("room"));
   renderCal();
   $("sortBar").innerHTML=sortButtons();
   var prices=state.hotels.map(function(h){return h.price*s.nights*s.rooms;});
   var lo=Math.floor(Math.min.apply(null,prices)), hi=Math.ceil(Math.max.apply(null,prices));
   if(state.maxPrice===null||state.maxPrice>hi) state.maxPrice=hi;
-  $("filtersBar").innerHTML='<span class="f-label">النجوم:</span>'
-    +[[0,"الكل"],[4,"4+ ★"],[5,"5 ★"]].map(function(x){
+  $("filtersBar").innerHTML='<span class="f-label">'+t('starsL')+'</span>'
+    +[[0,t("all")],[4,"4+ ★"],[5,"5 ★"]].map(function(x){
         return '<button type="button" class="chip'+(state.minStars===x[0]?" active":"")+'" onclick="setStars('+x[0]+')">'+x[1]+'</button>';}).join("")
-    +'<span class="f-label" style="margin-inline-start:8px">أقصى سعر للإقامة:</span>'
+    +'<span class="f-label" style="margin-inline-start:8px">'+t('maxStay')+'</span>'
     +'<input type="range" min="'+lo+'" max="'+hi+'" value="'+state.maxPrice+'" step="10" aria-label="أقصى سعر" onchange="setMaxPrice(this.value)">'
     +'<span class="price-val">'+money(state.maxPrice)+'</span>';
 
@@ -861,14 +925,14 @@ function renderHotels(){
     return b.stars-a.stars || a.price-b.price;
   });
   if(!list.length){
-    $("resultsList").innerHTML='<div class="empty"><div class="big">🏨</div>ما لگينا فنادق بهاي الفلاتر — جرّب ترفع أقصى سعر أو تقلل النجوم.</div>';
+    $("resultsList").innerHTML='<div class="empty"><div class="big">🏨</div>'+t('noHotels')+'</div>';
     return;
   }
   $("resultsList").innerHTML=list.map(function(h,idx){
     var total=h.price*s.nights*s.rooms;
     var stars="★★★★★".slice(0,h.stars);
     return '<article class="offer'+(idx===0?" best":"")+'">'
-      +(idx===0?'<span class="best-tag">🏆 الأرخص</span>':"")
+      +(idx===0?'<span class="best-tag">🏆 '+t('cheapest')+'</span>':"")
       +'<div><div class="hotel-art"><svg viewBox="0 0 600 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
       +'<defs><linearGradient id="hg'+h.id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+h.hue[0]+'"/><stop offset="1" stop-color="'+h.hue[1]+'"/></linearGradient></defs>'
       +'<rect width="600" height="140" fill="url(#hg'+h.id+')"/>'
@@ -880,16 +944,16 @@ function renderHotels(){
       +'<rect x="268" y="92" width="14" height="12"/><rect x="316" y="92" width="14" height="12"/></g>'
       +'<circle cx="520" cy="36" r="20" fill="#ffd166"/><rect y="126" width="600" height="14" fill="rgba(4,28,69,.35)"/></svg></div>'
       +'<div class="airline"><span><span class="name" style="font-size:18px">'+esc(h.name)+'</span> <span class="stars">'+stars+'</span><br>'
-      +'<span class="meta"><span class="rating">'+h.rating+'</span> · '+h.reviews.toLocaleString("en-US")+' تقييم · يبعد '+h.dist+' كم عن المركز'
-      +(h.breakfast?' · إفطار مشمول':'')+'</span></span>'+favBtn(h.id+s.city.code)+'</div>'
+      +'<span class="meta"><span class="rating">'+h.rating+'</span> · '+h.reviews.toLocaleString("en-US")+' '+t('reviews')+' · '+h.dist+' '+t('kmCenter')
+      +(h.breakfast?' · '+t('breakfast'):'')+'</span></span>'+favBtn(h.id+s.city.code)+'</div>'
       +'<div class="amenities">'+h.amenities.map(function(a){return '<span>'+a+'</span>';}).join("")+'</div></div>'
       +'<div class="offer-side"><div><div class="offer-price">'+money(total)+' <small>USD</small></div>'
       +'<div class="per-person">'+money(h.price)+' لليلة · '+s.nights+' ليالٍ</div></div>'
-      +'<button type="button" class="book-btn" onclick="book(\''+esc(h.seller)+'\',\'إقامتك في '+esc(s.city.name)+'\')">احجز ←</button>'
-      +'<div class="via">السعر من موقع <b>'+esc(h.seller)+'</b></div></div></article>';
+      +'<button type="button" class="book-btn" data-seller="'+esc(h.seller)+'" onclick="book(this.dataset.seller,t(\'stay\'))">'+t('book')+'</button>'
+      +'<div class="via">'+t('via')+' <b>'+esc(h.seller)+'</b></div></div></article>';
   }).join("");
 }
-renderDestinations();
+applyLang();
 </script>
 </body>
 </html>
