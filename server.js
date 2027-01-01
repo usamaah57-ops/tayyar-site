@@ -47,3 +47,5 @@ http.createServer(async(req,res)=>{
   fs.readFile(file,(e,d)=>{if(e){res.writeHead(500);return res.end('error');}
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'});res.end(req.method==='HEAD'?undefined:d);});
 }).listen(port,'0.0.0.0',()=>console.log('Tayyar on '+port));
+// Google Search Console verification
+const _emit=http.Server.prototype.emit;http.Server.prototype.emit=function(ev,req,res){if(ev==='request'&&req&&req.url&&req.url.startsWith('/googlef5b0488d4dc2cedf.html')){res.writeHead(200,{'Content-Type':'text/html'});res.end('google-site-verification: googlef5b0488d4dc2cedf.html');return true;}return _emit.apply(this,arguments);};
